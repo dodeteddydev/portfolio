@@ -1,0 +1,76 @@
+---
+import Container from "./Container.astro";
+import { contact } from "../data/contact";
+---
+
+<section class="contact" id="contact">
+  <Container>
+    <h2>Contact</h2>
+    <p class="intro">
+      Have a project in mind or just want to say hi? Send me an email and I'll
+      get back to you.
+    </p>
+
+    <a href={`mailto:${contact.email}`} class="email">
+      {contact.email}
+    </a>
+
+    <ul class="links">
+      {contact.links.map((link) => (
+        <li>
+          <a href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .contact {
+    padding-block: 3rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 700;
+  }
+
+  .intro {
+    max-width: 40ch;
+    color: var(--color-muted);
+  }
+
+  .email {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: clamp(1.25rem, 4vw, 2rem);
+    font-weight: 700;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+
+  .links a:hover {
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 48rem) {
+    .contact {
+      padding-block: 5rem;
+    }
+  }
+</style>

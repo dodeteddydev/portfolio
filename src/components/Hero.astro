@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import cssIcon from "../assets/icons/skill-icons--css.svg";
+import htmlIcon from "../assets/icons/skill-icons--html.svg";
+import jsIcon from "../assets/icons/skill-icons--javascript.svg";
+import tsIcon from "../assets/icons/skill-icons--typescript.svg";
+import portrait from "../assets/images/t-picture.webp";
+import Container from "./Container.astro";
+
+const skills = [
+  { name: "HTML", icon: htmlIcon },
+  { name: "CSS", icon: cssIcon },
+  { name: "JavaScript", icon: jsIcon },
+  { name: "TypeScript", icon: tsIcon },
+];
+---
+
+<section class="hero" id="about">
+  <Container class="hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">Hi, I'm Dode Teddy</p>
+      <h1>Building clean, modern, and meaningful web experiences.</h1>
+      <p class="intro">
+        I'm a web developer passionate about turning ideas into reality through
+        code. Always exploring new technologies, experimenting with ideas, and
+        learning something new with every project I build.
+      </p>
+      <ul class="skills" aria-label="Skills">
+        {skills.map((skill) => (
+          <li>
+            <Image src={skill.icon} alt={skill.name} width={40} height={40} />
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <Image
+      src={portrait}
+      alt="Portrait of Ted"
+      width={480}
+      class="portrait"
+      loading="eager"
+    />
+  </Container>
+</section>
+
+<style>
+  .hero {
+    padding-block: 3rem;
+  }
+
+  .hero-inner {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .eyebrow {
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-block: 0.5rem 1rem;
+  }
+
+  .intro {
+    max-width: 40ch;
+    color: var(--color-muted);
+  }
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portrait {
+    width: 100%;
+    max-width: 20rem;
+    height: auto;
+    border-radius: 1rem;
+    justify-self: center;
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      padding-block: 6rem;
+    }
+
+    .hero-inner {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4rem;
+    }
+  }
+</style>

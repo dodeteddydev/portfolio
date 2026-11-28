@@ -1,0 +1,89 @@
+---
+import Container from "./Container.astro";
+import { experience } from "../data/experience";
+---
+
+<section class="experience" id="experience">
+  <Container>
+    <h2>Experience</h2>
+
+    <ol class="list">
+      {experience.map((item) => (
+        <li class="item">
+          <p class="period">{item.period}</p>
+          <div>
+            <h3>{item.role}</h3>
+            <p class="company">{item.company}</p>
+            <ul class="description">
+              {item.description.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>
+
+<style>
+  .experience {
+    padding-block: 3rem;
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 700;
+  }
+
+  .list {
+    display: grid;
+    gap: 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .item {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .period {
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .company {
+    font-weight: 500;
+  }
+
+  .description {
+    max-width: 60ch;
+    margin-top: 0.5rem;
+    padding-left: 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .description li + li {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .experience {
+      padding-block: 5rem;
+    }
+
+    .item {
+      grid-template-columns: 12rem 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

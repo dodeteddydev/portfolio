@@ -1,0 +1,20 @@
+---
+import Container from "./Container.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <Container>
+    <p>© {year} Dode Teddy. All rights reserved.</p>
+  </Container>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 2rem;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+</style>
